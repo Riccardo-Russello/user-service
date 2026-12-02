@@ -86,6 +86,31 @@ services:
       timeout: 10s
       retries: 12
 
+  kafka-init:
+    image: apache/kafka:4.1.1
+    depends_on:
+      kafka:
+        condition: service_healthy
+    volumes:
+      - ./.secrets/kafka-admin.properties:/run/secrets/kafka-admin.properties:ro
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        kafka_cli() {
+          "/opt/kafka/bin/$$1.sh" --bootstrap-server kafka:9092 \
+            --command-config /run/secrets/kafka-admin.properties "$${@:2}"
+        }
+
+        kafka_cli kafka-topics --create --if-not-exists \
+          --topic account-balance-changed --partitions 1 --replication-factor 1
+
+        kafka_cli kafka-acls --add --allow-principal User:account-service \
+          --operation Read --topic account-balance-changed --group account-service
+
+        kafka_cli kafka-acls --add --allow-principal User:transaction-service \
+          --operation Write --topic account-balance-changed
+
   user-service:
     <<: *app-defaults
     build: .
@@ -98,6 +123,13 @@ services:
   account-service:
     <<: *app-defaults
     build: ../account-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
     environment:
       <<: *app-environment
       CLIENTS_USER_BASEURL: "http://user-service:8081"
@@ -118,6 +150,13 @@ services:
   transaction-service:
     <<: *app-defaults
     build: ../transaction-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
     environment:
       <<: *app-environment
       CLIENTS_ACCOUNT_BASEURL: "http://account-service:8082"
