@@ -1,5 +1,8 @@
 package it.russello.contocorrente.service;
 
+import it.russello.contocorrente.adapter.out.persistence.JpaPersonStore;
+import it.russello.contocorrente.security.SpringSecurityAdapter;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import it.russello.contocorrente.dto.LoginRequest;
 import it.russello.contocorrente.entity.Person;
 import it.russello.contocorrente.exception.ApiException;
@@ -44,7 +47,9 @@ public class AuthServiceTest {
 
     @BeforeEach
     void setUp() {
-        authService = new AuthService(authenticationManager, jwtEncoder, "test-issuer", personRepository);
+        var security = new SpringSecurityAdapter(
+                authenticationManager, jwtEncoder, mock(PasswordEncoder.class), "test-issuer");
+        authService = new AuthService(security, new JpaPersonStore(personRepository));
     }
 
     private Authentication authenticatedUser() {

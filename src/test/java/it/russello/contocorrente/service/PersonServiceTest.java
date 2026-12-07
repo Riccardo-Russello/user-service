@@ -1,5 +1,6 @@
 package it.russello.contocorrente.service;
 
+import it.russello.contocorrente.application.port.out.PasswordHasher;
 import it.russello.contocorrente.client.AccountClient;
 import it.russello.contocorrente.dto.AccountResponse;
 import it.russello.contocorrente.dto.PageResponse;
@@ -9,6 +10,7 @@ import it.russello.contocorrente.entity.Person;
 import it.russello.contocorrente.exception.ApiException;
 import it.russello.contocorrente.repository.PersonRepository;
 import it.russello.contocorrente.security.AccountSecurity;
+import it.russello.contocorrente.adapter.out.persistence.JpaPersonStore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,7 +22,6 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -44,7 +45,7 @@ public class PersonServiceTest {
     @Mock
     private RestClient restClient;
     @Mock
-    private PasswordEncoder passwordEncoder;
+    private PasswordHasher passwordEncoder;
     @Mock
     private AccountSecurity accountSecurity;
     private PersonService personService;
@@ -72,7 +73,9 @@ public class PersonServiceTest {
     void configureClientUrl() {
         var accountClient = new AccountClient(restClient);
         ReflectionTestUtils.setField(accountClient, "accountBaseUrl", ACCOUNT_URL);
-        personService = new PersonService(personRepository, passwordEncoder, accountSecurity, accountClient);
+        personService = new PersonService(
+                new JpaPersonStore(personRepository),
+                passwordEncoder, accountSecurity, accountClient);
         var jwt = Jwt.withTokenValue("test-token")
                 .header("alg", "HS256")
                 .subject("test")

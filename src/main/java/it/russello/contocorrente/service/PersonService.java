@@ -1,31 +1,33 @@
 package it.russello.contocorrente.service;
 
-import it.russello.contocorrente.client.AccountClient;
 import it.russello.contocorrente.dto.PersonRequest;
 import it.russello.contocorrente.dto.PersonResponse;
 import it.russello.contocorrente.entity.Person;
 import it.russello.contocorrente.exception.ApiException;
-import it.russello.contocorrente.repository.PersonRepository;
-import it.russello.contocorrente.security.AccountSecurity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import it.russello.contocorrente.application.port.in.PersonUseCases;
+import it.russello.contocorrente.application.port.out.AccountLookup;
+import it.russello.contocorrente.application.port.out.CurrentPerson;
+import it.russello.contocorrente.application.port.out.PasswordHasher;
+import it.russello.contocorrente.application.port.out.PersonStore;
 
 @Service
 @RequiredArgsConstructor
-public class PersonService {
-    private final PersonRepository personRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final AccountSecurity accountSecurity;
-    private final AccountClient accountClient;
+public class PersonService implements PersonUseCases {
+    private final PersonStore personRepository;
+    private final PasswordHasher passwordEncoder;
+    private final CurrentPerson accountSecurity;
+    private final AccountLookup accountClient;
 
 
     @PreAuthorize("isAnonymous() or hasRole('admin')")
+    @Override
     public PersonResponse create(PersonRequest request) {
         if (personRepository.existsByUsername(request.username())) {
             throw new ApiException(HttpStatus.CONFLICT, "USERNAME_ALREADY_EXISTS", "Username già utilizzato");
@@ -39,23 +41,27 @@ public class PersonService {
 
     @PreAuthorize("hasRole('admin')")
     @Transactional(readOnly = true)
+    @Override
     public Page<PersonResponse> findAll(Pageable pageable) {
         return personRepository.findAll(pageable)
                 .map(PersonResponse::from);
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Override
     public PersonResponse findById(Long id) {
         return PersonResponse.from(requirePerson(id));
     }
 
     @PreAuthorize("hasAnyRole('admin', 'user')")
+    @Override
     public PersonResponse myProfile() {
         Long personId = accountSecurity.currentPersonId();
         return PersonResponse.from(requirePerson(personId));
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Override
     public PersonResponse update(Long id, PersonRequest request) {
         Person person = requirePerson(id);
         person.setFirstName(request.firstName());
@@ -67,6 +73,7 @@ public class PersonService {
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Override
     public void delete(Long id) {
         Person person = requirePerson(id);
         if (accountClient.hasAccounts(id)) {
@@ -74,7 +81,6 @@ public class PersonService {
         }
 
         personRepository.delete(person);
-        personRepository.flush();
     }
 
     private Person requirePerson(Long id) {

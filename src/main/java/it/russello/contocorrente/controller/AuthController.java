@@ -5,8 +5,8 @@ import it.russello.contocorrente.dto.LoginRequest;
 import it.russello.contocorrente.dto.LoginResponse;
 import it.russello.contocorrente.dto.PersonRequest;
 import it.russello.contocorrente.dto.PersonResponse;
-import it.russello.contocorrente.service.AuthService;
-import it.russello.contocorrente.service.PersonService;
+import it.russello.contocorrente.application.port.in.AuthUseCases;
+import it.russello.contocorrente.application.port.in.PersonUseCases;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,8 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
-    private final AuthService authService;
-    private final PersonService personService;
+    private final AuthUseCases authService;
+    private final PersonUseCases personService;
 
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {

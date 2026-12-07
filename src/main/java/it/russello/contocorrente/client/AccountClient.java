@@ -1,5 +1,6 @@
 package it.russello.contocorrente.client;
 
+import it.russello.contocorrente.application.port.out.AccountLookup;
 import it.russello.contocorrente.dto.AccountResponse;
 import it.russello.contocorrente.dto.PageResponse;
 import it.russello.contocorrente.exception.ApiException;
@@ -16,12 +17,13 @@ import org.springframework.web.client.RestClientException;
 
 @Component
 @RequiredArgsConstructor
-public class AccountClient {
+public class AccountClient implements AccountLookup {
     private final RestClient restClient;
 
     @Value("${clients.account.base-url}")
     private String accountBaseUrl;
 
+    @Override
     public boolean hasAccounts(Long id) {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
         if (!(authentication instanceof JwtAuthenticationToken jwt)

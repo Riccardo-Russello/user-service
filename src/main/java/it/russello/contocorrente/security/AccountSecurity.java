@@ -1,5 +1,6 @@
 package it.russello.contocorrente.security;
 
+import it.russello.contocorrente.application.port.out.CurrentPerson;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -7,8 +8,9 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
 @Component("accountSecurity")
-public class AccountSecurity {
+public class AccountSecurity implements CurrentPerson {
 
+    @Override
     public Long currentPersonId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || !(authentication.getPrincipal() instanceof Jwt jwt)) {

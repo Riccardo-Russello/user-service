@@ -4,8 +4,8 @@ import it.russello.contocorrente.dto.PersonRequest;
 import it.russello.contocorrente.dto.PersonResponse;
 import it.russello.contocorrente.exception.ApiException;
 import it.russello.contocorrente.exception.ApiExceptionHandler;
-import it.russello.contocorrente.service.AuthService;
-import it.russello.contocorrente.service.PersonService;
+import it.russello.contocorrente.application.port.in.AuthUseCases;
+import it.russello.contocorrente.application.port.in.PersonUseCases;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -50,9 +50,9 @@ public class PersonControllerTest {
     @Autowired
     private MockMvc mockMvc;
     @MockitoBean
-    private PersonService personService;
+    private PersonUseCases personService;
     @MockitoBean
-    private AuthService authService;
+    private AuthUseCases authService;
     @MockitoBean
     private RestClient restClient;
 
