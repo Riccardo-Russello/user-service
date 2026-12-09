@@ -1,0 +1,8 @@
+package it.russello.contocorrente.dto;
+
+import java.util.List;
+
+public record PersonPageQuery(int page, int size, List<Order> orders) {
+    public record Order(String property, boolean ascending, boolean ignoreCase) {
+    }
+}
