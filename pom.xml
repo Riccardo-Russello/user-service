@@ -13,9 +13,9 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>domain</module>
-        <module>adapter</module>
-        <module>delivery</module>
+        <module>src/main/java/it/russello/contocorrente/domain</module>
+        <module>src/main/java/it/russello/contocorrente/adapter</module>
+        <module>src/main/java/it/russello/contocorrente/delivery</module>
     </modules>
     <name/>
     <description/>
@@ -36,5 +36,36 @@
         <java.version>25</java.version>
         <lombok.version>1.18.48</lombok.version>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>src/**</exclude>
+                            <exclude>target/**</exclude>
+                        </excludes>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
