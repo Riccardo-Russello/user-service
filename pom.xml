@@ -13,9 +13,9 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>src/main/java/it/russello/contocorrente/domain</module>
-        <module>src/main/java/it/russello/contocorrente/adapter</module>
-        <module>src/main/java/it/russello/contocorrente/delivery</module>
+        <module>user-service-domain</module>
+        <module>user-service-adapter</module>
+        <module>user-service-delivery</module>
     </modules>
     <name/>
     <description/>
@@ -52,10 +52,6 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <configuration>
-                        <excludes>
-                            <exclude>src/**</exclude>
-                            <exclude>target/**</exclude>
-                        </excludes>
                         <annotationProcessorPaths>
                             <path>
                                 <groupId>org.projectlombok</groupId>
