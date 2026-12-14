@@ -1,15 +1,15 @@
 package it.russello.contocorrente.domain.service;
 
-import it.russello.contocorrente.domain.application.port.in.LoginUseCase;
-import it.russello.contocorrente.domain.application.port.out.LoginSecurity;
-import it.russello.contocorrente.domain.application.port.out.PersonStore;
-import it.russello.contocorrente.domain.dto.LoginResponse;
+import it.russello.contocorrente.domain.port.in.LoginPort;
+import it.russello.contocorrente.domain.port.out.LoginSecurity;
+import it.russello.contocorrente.domain.port.out.PersonStore;
+import it.russello.contocorrente.domain.model.LoginResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.domain.exception.ApiException.Code;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class AuthService implements LoginUseCase {
+public class LoginUseCase implements LoginPort {
     private final LoginSecurity loginSecurity;
     private final PersonStore personStore;
 

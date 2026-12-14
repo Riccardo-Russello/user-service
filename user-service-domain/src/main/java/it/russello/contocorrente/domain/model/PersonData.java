@@ -1,4 +1,4 @@
-package it.russello.contocorrente.domain.dto;
+package it.russello.contocorrente.domain.model;
 
 import java.time.LocalDate;
 

@@ -1,15 +1,15 @@
 package it.russello.contocorrente.domain.service;
 
-import it.russello.contocorrente.domain.application.port.in.SignupUseCase;
-import it.russello.contocorrente.domain.application.port.out.PasswordHasher;
-import it.russello.contocorrente.domain.application.port.out.PersonStore;
-import it.russello.contocorrente.domain.dto.PersonData;
-import it.russello.contocorrente.domain.dto.PersonResponse;
+import it.russello.contocorrente.domain.port.in.SignupPort;
+import it.russello.contocorrente.domain.port.out.PasswordHasher;
+import it.russello.contocorrente.domain.port.out.PersonStore;
+import it.russello.contocorrente.domain.model.PersonData;
+import it.russello.contocorrente.domain.model.PersonResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class SignupService implements SignupUseCase {
+public class SignupUseCase implements SignupPort {
     private final PersonStore personStore;
     private final PasswordHasher passwordHasher;
 

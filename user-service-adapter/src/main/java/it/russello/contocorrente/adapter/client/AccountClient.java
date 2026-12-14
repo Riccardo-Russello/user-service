@@ -1,8 +1,8 @@
 package it.russello.contocorrente.adapter.client;
 
-import it.russello.contocorrente.domain.application.port.out.AccountLookup;
-import it.russello.contocorrente.adapter.dto.AccountResponse;
-import it.russello.contocorrente.domain.dto.PageResponse;
+import it.russello.contocorrente.domain.port.out.AccountLookup;
+import it.russello.contocorrente.adapter.model.AccountResponse;
+import it.russello.contocorrente.domain.model.PageResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.domain.exception.ApiException.Code;
 import lombok.RequiredArgsConstructor;

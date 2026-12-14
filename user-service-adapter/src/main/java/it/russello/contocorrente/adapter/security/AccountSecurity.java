@@ -1,6 +1,6 @@
 package it.russello.contocorrente.adapter.security;
 
-import it.russello.contocorrente.domain.application.port.out.CurrentPerson;
+import it.russello.contocorrente.domain.port.out.CurrentPerson;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

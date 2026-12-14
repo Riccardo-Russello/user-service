@@ -1,6 +1,6 @@
 package it.russello.contocorrente.adapter.security;
 
-import it.russello.contocorrente.domain.application.port.out.PasswordHasher;
+import it.russello.contocorrente.domain.port.out.PasswordHasher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;

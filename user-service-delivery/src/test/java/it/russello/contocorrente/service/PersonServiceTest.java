@@ -1,20 +1,20 @@
 package it.russello.contocorrente.service;
 
-import it.russello.contocorrente.adapter.dto.AccountResponse;
-import it.russello.contocorrente.domain.service.SignupService;
-import it.russello.contocorrente.domain.application.port.out.PasswordHasher;
+import it.russello.contocorrente.adapter.model.AccountResponse;
+import it.russello.contocorrente.domain.service.SignupUseCase;
+import it.russello.contocorrente.domain.port.out.PasswordHasher;
 import it.russello.contocorrente.adapter.client.AccountClient;
-import it.russello.contocorrente.domain.dto.PageResponse;
-import it.russello.contocorrente.domain.dto.PersonResponse;
+import it.russello.contocorrente.domain.model.PageResponse;
+import it.russello.contocorrente.domain.model.PersonResponse;
 import it.russello.contocorrente.domain.service.PersonService;
 import it.russello.contocorrente.delivery.dto.*;
-import it.russello.contocorrente.domain.dto.PersonData;
-import it.russello.contocorrente.domain.dto.PersonPageQuery;
+import it.russello.contocorrente.domain.model.PersonData;
+import it.russello.contocorrente.domain.model.PersonPageQuery;
 import it.russello.contocorrente.adapter.entity.Person;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.adapter.repository.PersonRepository;
 import it.russello.contocorrente.adapter.security.AccountSecurity;
-import it.russello.contocorrente.adapter.out.persistence.JpaPersonStore;
+import it.russello.contocorrente.adapter.persistence.JpaPersonStore;
 import it.russello.contocorrente.adapter.entity.Role;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -53,7 +53,7 @@ public class PersonServiceTest {
     @Mock
     private AccountSecurity accountSecurity;
     private PersonService personService;
-    private SignupService signupService;
+    private SignupUseCase signupService;
 
     private static Person person(Long id) {
         Person person = new Person("Mario", "Rossi", BIRTH_DATE);
@@ -76,7 +76,7 @@ public class PersonServiceTest {
         ReflectionTestUtils.setField(accountClient, "accountBaseUrl", ACCOUNT_URL);
         var personStore = new JpaPersonStore(personRepository);
         personService = new PersonService(personStore, accountSecurity, accountClient);
-        signupService = new SignupService(personStore, passwordEncoder);
+        signupService = new SignupUseCase(personStore, passwordEncoder);
         var jwt = Jwt.withTokenValue("test-token")
                 .header("alg", "HS256")
                 .subject("test")

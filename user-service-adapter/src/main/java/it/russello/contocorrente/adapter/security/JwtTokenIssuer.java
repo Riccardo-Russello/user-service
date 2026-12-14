@@ -1,6 +1,6 @@
 package it.russello.contocorrente.adapter.security;
 
-import it.russello.contocorrente.domain.application.port.out.LoginSecurity.AuthenticatedUser;
+import it.russello.contocorrente.domain.port.out.LoginSecurity.AuthenticatedUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;

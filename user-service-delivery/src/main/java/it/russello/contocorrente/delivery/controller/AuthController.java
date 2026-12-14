@@ -2,11 +2,11 @@ package it.russello.contocorrente.delivery.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import it.russello.contocorrente.delivery.dto.LoginRequest;
-import it.russello.contocorrente.domain.dto.LoginResponse;
+import it.russello.contocorrente.domain.model.LoginResponse;
 import it.russello.contocorrente.delivery.dto.PersonRequest;
-import it.russello.contocorrente.domain.dto.PersonResponse;
-import it.russello.contocorrente.domain.application.port.in.LoginUseCase;
-import it.russello.contocorrente.domain.application.port.in.SignupUseCase;
+import it.russello.contocorrente.domain.model.PersonResponse;
+import it.russello.contocorrente.domain.port.in.LoginPort;
+import it.russello.contocorrente.domain.port.in.SignupPort;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,8 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
-    private final LoginUseCase loginUseCase;
-    private final SignupUseCase signupUseCase;
+    private final LoginPort loginUseCase;
+    private final SignupPort signupUseCase;
 
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {

@@ -1,13 +1,13 @@
 package it.russello.contocorrente.delivery.config;
 
-import it.russello.contocorrente.domain.application.port.out.AccountLookup;
-import it.russello.contocorrente.domain.application.port.out.CurrentPerson;
-import it.russello.contocorrente.domain.application.port.out.LoginSecurity;
-import it.russello.contocorrente.domain.application.port.out.PasswordHasher;
-import it.russello.contocorrente.domain.application.port.out.PersonStore;
-import it.russello.contocorrente.domain.service.AuthService;
+import it.russello.contocorrente.domain.port.out.AccountLookup;
+import it.russello.contocorrente.domain.port.out.CurrentPerson;
+import it.russello.contocorrente.domain.port.out.LoginSecurity;
+import it.russello.contocorrente.domain.port.out.PasswordHasher;
+import it.russello.contocorrente.domain.port.out.PersonStore;
+import it.russello.contocorrente.domain.service.LoginUseCase;
 import it.russello.contocorrente.domain.service.PersonService;
-import it.russello.contocorrente.domain.service.SignupService;
+import it.russello.contocorrente.domain.service.SignupUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,12 +19,12 @@ public class UseCaseConfiguration {
     }
 
     @Bean
-    SignupService signupService(PersonStore store, PasswordHasher hasher) {
-        return new SignupService(store, hasher);
+    SignupUseCase signupService(PersonStore store, PasswordHasher hasher) {
+        return new SignupUseCase(store, hasher);
     }
 
     @Bean
-    AuthService authService(LoginSecurity security, PersonStore store) {
-        return new AuthService(security, store);
+    LoginUseCase authService(LoginSecurity security, PersonStore store) {
+        return new LoginUseCase(security, store);
     }
 }

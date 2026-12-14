@@ -1,12 +1,12 @@
 package it.russello.contocorrente.service;
 
-import it.russello.contocorrente.adapter.out.persistence.JpaPersonStore;
+import it.russello.contocorrente.adapter.persistence.JpaPersonStore;
 import it.russello.contocorrente.adapter.security.JwtTokenIssuer;
 import it.russello.contocorrente.adapter.security.SpringLoginSecurityAdapter;
 import it.russello.contocorrente.adapter.entity.Person;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.adapter.repository.PersonRepository;
-import it.russello.contocorrente.domain.service.AuthService;
+import it.russello.contocorrente.domain.service.LoginUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,13 +42,13 @@ public class AuthServiceTest {
     JwtEncoder jwtEncoder;
     @Mock
     PersonRepository personRepository;
-    AuthService authService;
+    LoginUseCase loginUseCase;
 
     @BeforeEach
     void setUp() {
         var tokenIssuer = new JwtTokenIssuer(jwtEncoder, "test-issuer");
         var security = new SpringLoginSecurityAdapter(authenticationManager, tokenIssuer);
-        authService = new AuthService(security, new JpaPersonStore(personRepository));
+        loginUseCase = new LoginUseCase(security, new JpaPersonStore(personRepository));
     }
 
     private Authentication authenticatedUser() {
@@ -64,7 +64,7 @@ public class AuthServiceTest {
         Jwt jwt = Jwt.withTokenValue("signed-token").header("alg", "HS256").subject("mario.rossi").build();
         when(jwtEncoder.encode(any(JwtEncoderParameters.class))).thenReturn(jwt);
         Instant before = Instant.now();
-        var response = authService.login("mario.rossi", "secret-password");
+        var response = loginUseCase.login("mario.rossi", "secret-password");
         Instant after = Instant.now();
         assertEquals("signed-token", response.token());
         assertEquals("Bearer", response.tokenType());
@@ -93,7 +93,7 @@ public class AuthServiceTest {
     void invalidCredentialsReturnUnauthorized() {
         when(authenticationManager.authenticate(any(Authentication.class))).thenThrow(new BadCredentialsException("Invalid"));
         ApiException exception = assertThrows(ApiException.class,
-                () -> authService.login("mario.rossi", "wrong"));
+                () -> loginUseCase.login("mario.rossi", "wrong"));
         assertEquals(ApiException.Code.INVALID_CREDENTIALS, exception.getCode());
         verifyNoInteractions(personRepository, jwtEncoder);
     }
@@ -103,7 +103,7 @@ public class AuthServiceTest {
         when(authenticationManager.authenticate(any(Authentication.class))).thenReturn(authenticatedUser());
         when(personRepository.findByUsername("mario.rossi")).thenReturn(Optional.empty());
         ApiException exception = assertThrows(ApiException.class,
-                () -> authService.login("mario.rossi", "password"));
+                () -> loginUseCase.login("mario.rossi", "password"));
         assertEquals(ApiException.Code.INVALID_CREDENTIALS, exception.getCode());
         verifyNoInteractions(jwtEncoder);
     }

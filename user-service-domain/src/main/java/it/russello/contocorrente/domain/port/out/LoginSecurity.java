@@ -1,4 +1,4 @@
-package it.russello.contocorrente.domain.application.port.out;
+package it.russello.contocorrente.domain.port.out;
 
 import java.util.List;
 

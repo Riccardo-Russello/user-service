@@ -1,8 +1,8 @@
-package it.russello.contocorrente.domain.application.port.in;
+package it.russello.contocorrente.domain.port.in;
 
-import it.russello.contocorrente.domain.dto.*;
+import it.russello.contocorrente.domain.model.*;
 
-public interface PersonUseCases {
+public interface PersonPort {
     PageResponse<PersonResponse> findAll(PersonPageQuery query);
 
     PersonResponse findById(Long id);

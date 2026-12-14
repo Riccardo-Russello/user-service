@@ -2,14 +2,13 @@ package it.russello.contocorrente.controller;
 
 import it.russello.contocorrente.delivery.controller.AuthController;
 import it.russello.contocorrente.delivery.controller.PersonController;
-import it.russello.contocorrente.domain.application.port.in.SignupUseCase;
+import it.russello.contocorrente.domain.port.in.SignupPort;
 import it.russello.contocorrente.delivery.dto.LoginRequest;
-import it.russello.contocorrente.domain.dto.LoginResponse;
+import it.russello.contocorrente.domain.model.LoginResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.delivery.exception.ApiExceptionHandler;
-import it.russello.contocorrente.domain.service.AuthService;
+import it.russello.contocorrente.domain.service.LoginUseCase;
 import it.russello.contocorrente.domain.service.PersonService;
-import it.russello.contocorrente.domain.service.SignupService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -45,9 +44,9 @@ public class ControllerValidationTest {
     @MockitoBean
     PersonService personService;
     @MockitoBean
-    AuthService authService;
+    LoginUseCase loginUseCase;
     @MockitoBean
-    SignupUseCase signupUseCase;
+    SignupPort signupUseCase;
     @MockitoBean
     private RestClient restClient;
 
@@ -150,13 +149,13 @@ public class ControllerValidationTest {
                 .andExpect(jsonPath("$.code").value(test.code()))
                 .andExpect(jsonPath("$.message").isNotEmpty());
 
-        verifyNoInteractions(personService, authService, signupUseCase);
+        verifyNoInteractions(personService, loginUseCase, signupUseCase);
     }
 
     @Test
     void loginReturnsServiceResponse() throws Exception {
         LoginRequest request = new LoginRequest("mario.rossi", "Password123!");
-        when(authService.login(request.username(), request.password()))
+        when(loginUseCase.login(request.username(), request.password()))
                 .thenReturn(new LoginResponse("token", "Bearer", 3600));
 
         mockMvc.perform(post("/api/auth/login")
@@ -169,12 +168,12 @@ public class ControllerValidationTest {
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.expiresIn").value(3600));
 
-        verify(authService).login(request.username(), request.password());
+        verify(loginUseCase).login(request.username(), request.password());
     }
 
     @Test
     void loginMapsInvalidCredentials() throws Exception {
-        when(authService.login(anyString(), anyString()))
+        when(loginUseCase.login(anyString(), anyString()))
                 .thenThrow(new ApiException(
                         ApiException.Code.INVALID_CREDENTIALS, "Credenziali errate"));
 
@@ -196,7 +195,7 @@ public class ControllerValidationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
 
-        verifyNoInteractions(authService);
+        verifyNoInteractions(loginUseCase);
     }
 
     record InvalidRequest(String method, String url, String json, String code) {

@@ -2,14 +2,14 @@ package it.russello.contocorrente.controller;
 
 import it.russello.contocorrente.delivery.controller.AuthController;
 import it.russello.contocorrente.delivery.controller.PersonController;
-import it.russello.contocorrente.domain.dto.PageResponse;
-import it.russello.contocorrente.domain.dto.PersonPageQuery;
+import it.russello.contocorrente.domain.model.PageResponse;
+import it.russello.contocorrente.domain.model.PersonPageQuery;
 import it.russello.contocorrente.delivery.dto.PersonRequest;
-import it.russello.contocorrente.domain.dto.PersonResponse;
+import it.russello.contocorrente.domain.model.PersonResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.delivery.exception.ApiExceptionHandler;
-import it.russello.contocorrente.domain.application.port.in.LoginUseCase;
-import it.russello.contocorrente.domain.application.port.in.PersonUseCases;
+import it.russello.contocorrente.domain.port.in.LoginPort;
+import it.russello.contocorrente.domain.port.in.PersonPort;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -21,7 +21,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.client.RestClient;
 import it.russello.contocorrente.delivery.ContocorrenteApplication;
-import it.russello.contocorrente.domain.application.port.in.SignupUseCase;
+import it.russello.contocorrente.domain.port.in.SignupPort;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -55,11 +55,11 @@ public class PersonControllerTest {
     @Autowired
     private MockMvc mockMvc;
     @MockitoBean
-    private PersonUseCases personService;
+    private PersonPort personService;
     @MockitoBean
-    private LoginUseCase authService;
+    private LoginPort authService;
     @MockitoBean
-    private SignupUseCase signupService;
+    private SignupPort signupService;
     @MockitoBean
     private RestClient restClient;
 

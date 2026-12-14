@@ -2,11 +2,11 @@ package it.russello.contocorrente.delivery.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import it.russello.contocorrente.domain.dto.PageResponse;
-import it.russello.contocorrente.domain.dto.PersonPageQuery;
+import it.russello.contocorrente.domain.model.PageResponse;
+import it.russello.contocorrente.domain.model.PersonPageQuery;
 import it.russello.contocorrente.delivery.dto.PersonRequest;
-import it.russello.contocorrente.domain.dto.PersonResponse;
-import it.russello.contocorrente.domain.application.port.in.PersonUseCases;
+import it.russello.contocorrente.domain.model.PersonResponse;
+import it.russello.contocorrente.domain.port.in.PersonPort;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/person")
 @RequiredArgsConstructor
 public class PersonController {
-    private final PersonUseCases personService;
+    private final PersonPort personService;
 
     @Operation(summary = "Elenca le persone con paginazione")
     @GetMapping

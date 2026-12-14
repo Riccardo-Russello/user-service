@@ -1,19 +1,19 @@
 package it.russello.contocorrente.domain.service;
 
-import it.russello.contocorrente.domain.dto.PageResponse;
-import it.russello.contocorrente.domain.dto.PersonData;
-import it.russello.contocorrente.domain.dto.PersonPageQuery;
-import it.russello.contocorrente.domain.dto.PersonResponse;
+import it.russello.contocorrente.domain.model.PageResponse;
+import it.russello.contocorrente.domain.model.PersonData;
+import it.russello.contocorrente.domain.model.PersonPageQuery;
+import it.russello.contocorrente.domain.model.PersonResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
-import it.russello.contocorrente.domain.application.port.in.PersonUseCases;
-import it.russello.contocorrente.domain.application.port.out.AccountLookup;
-import it.russello.contocorrente.domain.application.port.out.CurrentPerson;
-import it.russello.contocorrente.domain.application.port.out.PersonStore;
+import it.russello.contocorrente.domain.port.in.PersonPort;
+import it.russello.contocorrente.domain.port.out.AccountLookup;
+import it.russello.contocorrente.domain.port.out.CurrentPerson;
+import it.russello.contocorrente.domain.port.out.PersonStore;
 import it.russello.contocorrente.domain.exception.ApiException.Code;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class PersonService implements PersonUseCases {
+public class PersonService implements PersonPort {
     private final PersonStore personRepository;
     private final CurrentPerson accountSecurity;
     private final AccountLookup accountClient;

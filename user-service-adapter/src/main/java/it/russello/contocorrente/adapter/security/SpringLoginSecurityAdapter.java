@@ -1,6 +1,6 @@
 package it.russello.contocorrente.adapter.security;
 
-import it.russello.contocorrente.domain.application.port.out.LoginSecurity;
+import it.russello.contocorrente.domain.port.out.LoginSecurity;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.domain.exception.ApiException.Code;
 import lombok.RequiredArgsConstructor;

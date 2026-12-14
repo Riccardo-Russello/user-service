@@ -1,4 +1,4 @@
-package it.russello.contocorrente.adapter.dto;
+package it.russello.contocorrente.adapter.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

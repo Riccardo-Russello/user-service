@@ -1,7 +1,7 @@
 package it.russello.contocorrente.delivery.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import it.russello.contocorrente.domain.dto.PersonData;
+import it.russello.contocorrente.domain.model.PersonData;
 import jakarta.validation.constraints.*;
 import jakarta.validation.groups.Default;
 

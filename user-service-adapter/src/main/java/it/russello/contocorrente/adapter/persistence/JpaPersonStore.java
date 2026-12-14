@@ -1,10 +1,10 @@
-package it.russello.contocorrente.adapter.out.persistence;
+package it.russello.contocorrente.adapter.persistence;
 
-import it.russello.contocorrente.domain.application.port.out.PersonStore;
-import it.russello.contocorrente.domain.dto.PageResponse;
-import it.russello.contocorrente.domain.dto.PersonData;
-import it.russello.contocorrente.domain.dto.PersonPageQuery;
-import it.russello.contocorrente.domain.dto.PersonResponse;
+import it.russello.contocorrente.domain.port.out.PersonStore;
+import it.russello.contocorrente.domain.model.PageResponse;
+import it.russello.contocorrente.domain.model.PersonData;
+import it.russello.contocorrente.domain.model.PersonPageQuery;
+import it.russello.contocorrente.domain.model.PersonResponse;
 import it.russello.contocorrente.adapter.entity.Person;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.domain.exception.ApiException.Code;
