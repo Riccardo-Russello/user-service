@@ -6,7 +6,7 @@ import it.russello.contocorrente.adapter.security.SpringLoginSecurityAdapter;
 import it.russello.contocorrente.adapter.entity.Person;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.adapter.repository.PersonRepository;
-import it.russello.contocorrente.domain.service.LoginUseCase;
+import it.russello.contocorrente.domain.usecase.LoginUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

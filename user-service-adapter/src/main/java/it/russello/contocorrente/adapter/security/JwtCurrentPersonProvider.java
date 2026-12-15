@@ -8,7 +8,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
 @Component("accountSecurity")
-public class AccountSecurity implements CurrentPerson {
+public class JwtCurrentPersonProvider implements CurrentPerson {
 
     @Override
     public Long currentPersonId() {

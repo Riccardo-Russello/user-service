@@ -7,7 +7,7 @@ import it.russello.contocorrente.delivery.dto.LoginRequest;
 import it.russello.contocorrente.domain.model.LoginResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.delivery.exception.ApiExceptionHandler;
-import it.russello.contocorrente.domain.service.LoginUseCase;
+import it.russello.contocorrente.domain.usecase.LoginUseCase;
 import it.russello.contocorrente.domain.service.PersonService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

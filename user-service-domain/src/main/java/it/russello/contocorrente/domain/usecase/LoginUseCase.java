@@ -1,4 +1,4 @@
-package it.russello.contocorrente.domain.service;
+package it.russello.contocorrente.domain.usecase;
 
 import it.russello.contocorrente.domain.port.in.LoginPort;
 import it.russello.contocorrente.domain.port.out.LoginSecurity;

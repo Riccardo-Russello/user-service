@@ -2,6 +2,7 @@ FROM maven:3-eclipse-temurin-25 AS build
 WORKDIR /build
 
 COPY pom.xml .
+COPY lombok.config .
 COPY user-service-domain/ user-service-domain/
 COPY user-service-adapter/ user-service-adapter/
 COPY user-service-delivery/ user-service-delivery/

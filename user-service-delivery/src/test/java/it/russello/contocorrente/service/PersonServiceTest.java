@@ -1,7 +1,7 @@
 package it.russello.contocorrente.service;
 
 import it.russello.contocorrente.adapter.model.AccountResponse;
-import it.russello.contocorrente.domain.service.SignupUseCase;
+import it.russello.contocorrente.domain.usecase.SignupUseCase;
 import it.russello.contocorrente.domain.port.out.PasswordHasher;
 import it.russello.contocorrente.adapter.client.AccountClient;
 import it.russello.contocorrente.domain.model.PageResponse;
@@ -13,7 +13,7 @@ import it.russello.contocorrente.domain.model.PersonPageQuery;
 import it.russello.contocorrente.adapter.entity.Person;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.adapter.repository.PersonRepository;
-import it.russello.contocorrente.adapter.security.AccountSecurity;
+import it.russello.contocorrente.adapter.security.JwtCurrentPersonProvider;
 import it.russello.contocorrente.adapter.persistence.JpaPersonStore;
 import it.russello.contocorrente.adapter.entity.Role;
 import org.junit.jupiter.api.AfterEach;
@@ -51,7 +51,7 @@ public class PersonServiceTest {
     @Mock
     private PasswordHasher passwordEncoder;
     @Mock
-    private AccountSecurity accountSecurity;
+    private JwtCurrentPersonProvider accountSecurity;
     private PersonService personService;
     private SignupUseCase signupService;
 

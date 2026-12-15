@@ -1,6 +1,6 @@
 package it.russello.contocorrente.adapter.client;
 
-import it.russello.contocorrente.domain.port.out.AccountLookup;
+import it.russello.contocorrente.domain.port.out.PersonAccountChecker;
 import it.russello.contocorrente.adapter.model.AccountResponse;
 import it.russello.contocorrente.domain.model.PageResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
@@ -17,7 +17,7 @@ import org.springframework.web.client.RestClientException;
 
 @Component
 @RequiredArgsConstructor
-public class AccountClient implements AccountLookup {
+public class AccountClient implements PersonAccountChecker {
     private final RestClient restClient;
 
     @Value("${clients.account.base-url}")
