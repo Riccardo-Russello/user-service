@@ -1,6 +1,7 @@
 package it.russello.contocorrente.delivery.config;
 
 import it.russello.contocorrente.domain.checker.PersonAccountChecker;
+import it.russello.contocorrente.domain.port.in.PersonPort;
 import it.russello.contocorrente.domain.port.out.AccountQueryPort;
 import it.russello.contocorrente.domain.port.out.CurrentPerson;
 import it.russello.contocorrente.domain.port.out.LoginSecurity;
@@ -15,22 +16,22 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class UseCaseConfiguration {
     @Bean
-    PersonService personService(PersonStore personStore, CurrentPerson currentPerson, PersonAccountChecker personAccountChecker) {
+    public PersonPort personService(PersonStore personStore, CurrentPerson currentPerson, PersonAccountChecker personAccountChecker) {
         return new PersonService(personStore, currentPerson, personAccountChecker);
     }
 
     @Bean
-    SignupUseCase signupService(PersonStore store, PasswordHasher hasher) {
+    public SignupUseCase signupService(PersonStore store, PasswordHasher hasher) {
         return new SignupUseCase(store, hasher);
     }
 
     @Bean
-    LoginUseCase authService(LoginSecurity security, PersonStore store) {
+    public LoginUseCase authService(LoginSecurity security, PersonStore store) {
         return new LoginUseCase(security, store);
     }
 
     @Bean
-    PersonAccountChecker personAccountChecker(AccountQueryPort accountQueryPort) {
+    public PersonAccountChecker personAccountChecker(AccountQueryPort accountQueryPort) {
         return new PersonAccountChecker(accountQueryPort);
     }
 }

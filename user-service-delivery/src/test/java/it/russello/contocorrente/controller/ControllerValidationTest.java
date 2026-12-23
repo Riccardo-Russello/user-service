@@ -8,7 +8,7 @@ import it.russello.contocorrente.domain.model.LoginResponse;
 import it.russello.contocorrente.domain.exception.ApiException;
 import it.russello.contocorrente.delivery.exception.ApiExceptionHandler;
 import it.russello.contocorrente.domain.usecase.LoginUseCase;
-import it.russello.contocorrente.domain.service.PersonService;
+import it.russello.contocorrente.domain.port.in.PersonPort;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -42,7 +42,7 @@ public class ControllerValidationTest {
     @Autowired
     MockMvc mockMvc;
     @MockitoBean
-    PersonService personService;
+    PersonPort personService;
     @MockitoBean
     LoginUseCase loginUseCase;
     @MockitoBean

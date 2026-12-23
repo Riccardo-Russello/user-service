@@ -21,7 +21,7 @@ public class ContocorrenteApplication {
     }
 
     @Bean
-    RestClient restCLient(RestClient.Builder builder) {
+    public RestClient restCLient(RestClient.Builder builder) {
         return builder.build();
     }
 
