@@ -14,12 +14,31 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.grpc.server.GlobalServerInterceptor;
+import org.springframework.grpc.server.security.AuthenticationProcessInterceptor;
+import org.springframework.grpc.server.security.GrpcSecurity;
+import org.springframework.security.config.Customizer;
 
 import javax.crypto.SecretKey;
 
 @Configuration
 @EnableMethodSecurity
 public class HttpSecurityConfig {
+    @Bean
+    @GlobalServerInterceptor
+    public AuthenticationProcessInterceptor grpcSecurityFilterChain(
+            GrpcSecurity grpcSecurity) throws Exception {
+
+        grpcSecurity.authorizeRequests(requests -> requests
+                .methods("auth.AuthService/Login").permitAll()
+                .allRequests().authenticated());
+
+        grpcSecurity.oauth2ResourceServer(resourceServer ->
+                resourceServer.jwt(Customizer.withDefaults()));
+
+        return grpcSecurity.build();
+    }
+
     @Bean
     public JwtDecoder jwtDecoder(SecretKey jwtSecretKey, @Value("${security.jwt.issuer}") String issuer) {
         var decoder = NimbusJwtDecoder.withSecretKey(jwtSecretKey)
